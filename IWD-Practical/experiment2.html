@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment 2 - Dynamic Text</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav aria-label="Practical navigation">
+    <a href="index.html">Home</a>
+    <a href="experiment2.html" class="active">Experiment 2</a>
+    <a href="experiment3.html">Experiment 3</a>
+  </nav>
+
+  <main>
+    <section class="card">
+      <h1>Experiment 2: Responsive Dynamic Text</h1>
+      <p>Enter your name and message. The page will update instantly using JavaScript DOM manipulation.</p>
+
+      <form id="updateForm" class="form-grid">
+        <div>
+          <label for="nameInput">Name</label>
+          <input id="nameInput" type="text" maxlength="40" placeholder="Enter your name" autocomplete="name">
+        </div>
+        <div>
+          <label for="messageInput">Message</label>
+          <input id="messageInput" type="text" maxlength="120" placeholder="Enter a message">
+        </div>
+        <button type="submit">Update Page</button>
+      </form>
+
+      <p id="feedback" aria-live="polite"></p>
+
+      <article class="preview">
+        <h2 id="greeting">Hello, Student!</h2>
+        <p id="updatedMessage">Your message will appear here.</p>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('updateForm');
+    const nameInput = document.getElementById('nameInput');
+    const messageInput = document.getElementById('messageInput');
+    const greeting = document.getElementById('greeting');
+    const updatedMessage = document.getElementById('updatedMessage');
+    const feedback = document.getElementById('feedback');
+
+    function validateAndUpdate() {
+      const name = nameInput.value.trim();
+      const message = messageInput.value.trim();
+
+      if (!name || !message) {
+        feedback.textContent = 'Please enter both your name and a message.';
+        feedback.className = 'error';
+        return false;
+      }
+
+      greeting.textContent = `Hello, ${name}!`;
+      updatedMessage.textContent = message;
+      feedback.textContent = 'Your information was updated successfully.';
+      feedback.className = 'success';
+      return true;
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      validateAndUpdate();
+    });
+
+    nameInput.addEventListener('input', validateAndUpdate);
+    messageInput.addEventListener('input', validateAndUpdate);
+  </script>
+</body>
+</html>
