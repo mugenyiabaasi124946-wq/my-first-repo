@@ -1,8 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Experiment 9 - Speech Input</title>
-<style>:root{color-scheme:dark}body{margin:0;background:#09111f;color:#dbe7ff;font:16px Arial}main{max-width:1100px;margin:auto;padding:32px}h1{color:#72a7ff;border-bottom:1px solid #263858;padding-bottom:12px}h2{color:#9bd6ff}pre{background:#050914;color:#e7edf7;border:1px solid #263858;border-radius:10px;padding:18px;overflow:auto}.card{background:#101a2d;border-radius:12px;padding:18px;margin:14px 0;border-left:4px solid #72a7ff}</style></head>
+<style>:root{color-scheme:dark}body{margin:0;background:#09111f;color:#dbe7ff;font:16px Arial}main{max-width:1100px;margin:auto;padding:32px}h1{color:#72a7ff;border-bottom:1px solid #263858;padding-bottom:12px}h2{color:#9bd6ff}pre{background:#050914;color:#e7edf7;border:1px solid #263858;border-radius:10px;padding:18px;overflow:auto}</style></head>
 <body><main><h1>Experiment 9: Speech Input with the Web Speech API</h1>
-<div class="card"><b>Aim:</b> Let users speak a sentence, display the transcript and send it to sentiment analysis.</div>
-<h2>Procedure</h2><ol><li>Detect <code>SpeechRecognition</code> or <code>webkitSpeechRecognition</code>.</li><li>Create one recognizer with language <code>en-IN</code>.</li><li>Enable interim results and microphone status.</li><li>Set source to <code>speech</code> and handle errors.</li></ol>
 <h2>React implementation</h2><pre>useEffect(() => {
   if (!SpeechRecognition) return;
   const rec = new SpeechRecognition();
@@ -42,6 +40,4 @@ function toggleMic() {
   recognition.current.start();
   setListening(true);
 }</pre>
-<h2>Result</h2><div class="card">Spoken text fills the textarea and is submitted as <code>source: "speech"</code>. Blocked, silent and network failures show clear messages.</div>
-<h2>Conclusion</h2><p>Speech recognition depends on browser support, network access and microphone permission. Explicit error handling makes the feature usable.</p>
 </main></body></html>

@@ -1,8 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Experiment 5 - Flask Sentiment API</title>
-<style>:root{color-scheme:dark}body{margin:0;background:#09111f;color:#dbe7ff;font:16px Arial}main{max-width:1100px;margin:auto;padding:32px}h1{color:#72a7ff;border-bottom:1px solid #263858;padding-bottom:12px}h2{color:#9bd6ff;margin-top:28px}pre{background:#050914;color:#e7edf7;border:1px solid #263858;border-radius:10px;padding:18px;overflow:auto}ul{line-height:1.8}.card{background:#101a2d;border-radius:12px;padding:18px;margin:14px 0;border-left:4px solid #72a7ff}</style></head>
+<style>:root{color-scheme:dark}body{margin:0;background:#09111f;color:#dbe7ff;font:16px Arial}main{max-width:1100px;margin:auto;padding:32px}h1{color:#72a7ff;border-bottom:1px solid #263858;padding-bottom:12px}h2{color:#9bd6ff;margin-top:28px}pre{background:#050914;color:#e7edf7;border:1px solid #263858;border-radius:10px;padding:18px;overflow:auto}</style></head>
 <body><main><h1>Experiment 5: Flask REST API for Sentiment Analysis</h1>
-<div class="card"><b>Aim:</b> Receive text in Flask, run VADER sentiment analysis, and return a JSON prediction.</div>
-<h2>Procedure</h2><ul><li>Install Flask, Flask-CORS and vaderSentiment.</li><li>Create a reusable sentiment module.</li><li>Add <code>POST /api/sentiment</code> and JSON error handlers.</li><li>Validate empty and oversized text.</li><li>Evaluate the model on 30 labelled sentences.</li></ul>
 <h2>Backend: sentiment.py</h2><pre>def predict(text):
     """Return label and score for one piece of text."""
     scores = _analyzer.polarity_scores(text)
@@ -43,6 +41,4 @@ def analyse_sentiment():
 @app.errorhandler(404)
 def not_found(_):
     return jsonify({"error": "endpoint not found"}), 404</pre>
-<h2>Result</h2><div class="card">The API returns label, compound score, confidence and positive/neutral/negative shares. Accuracy: <b>96.7%</b>; macro F1: <b>0.966</b>.</div>
-<h2>Conclusion</h2><p>A separate model module keeps the Flask route short. VADER is fast and requires no training, but rule-based word scoring may miss meaning.</p>
 </main></body></html>

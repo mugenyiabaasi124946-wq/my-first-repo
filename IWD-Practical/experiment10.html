@@ -1,8 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Experiment 10 - MongoDB CRUD</title>
-<style>:root{color-scheme:dark}body{margin:0;background:#09111f;color:#dbe7ff;font:16px Arial}main{max-width:1100px;margin:auto;padding:32px}h1{color:#72a7ff;border-bottom:1px solid #263858;padding-bottom:12px}h2{color:#9bd6ff}pre{background:#050914;color:#e7edf7;border:1px solid #263858;border-radius:10px;padding:18px;overflow:auto}.card{background:#101a2d;border-radius:12px;padding:18px;margin:14px 0;border-left:4px solid #72a7ff}</style></head>
+<style>:root{color-scheme:dark}body{margin:0;background:#09111f;color:#dbe7ff;font:16px Arial}main{max-width:1100px;margin:auto;padding:32px}h1{color:#72a7ff;border-bottom:1px solid #263858;padding-bottom:12px}h2{color:#9bd6ff}pre{background:#050914;color:#e7edf7;border:1px solid #263858;border-radius:10px;padding:18px;overflow:auto}</style></head>
 <body><main><h1>Experiment 10: Store and Manage Predictions in MongoDB</h1>
-<div class="card"><b>Aim:</b> Save predictions and build REST CRUD operations with a History page.</div>
-<h2>Procedure</h2><ol><li>Create MongoDB Atlas cluster and database user.</li><li>Store the connection string in <code>.env</code>.</li><li>Create prediction documents for every sentiment/image result.</li><li>Add list, filter, update and delete routes.</li><li>Create indexes for newest-first and type-filtered reads.</li></ol>
 <h2>Database configuration</h2><pre>client = MongoClient(
     MONGO_URI,
     serverSelectionTimeoutMS=3000
@@ -44,6 +42,4 @@ def delete_prediction(pid):
     if result.deleted_count == 0:
         return jsonify({"error": "prediction not found"}), 404
     return jsonify({"deleted": pid})</pre>
-<h2>Result</h2><div class="card">The History page lists, filters, relabels and deletes predictions. ObjectIds and datetimes are serialized to strings for JSON.</div>
-<h2>Conclusion</h2><p>MongoDB accepts documents with different sentiment and image fields in one collection. Keep secrets out of source, index common queries and use a short database timeout.</p>
 </main></body></html>

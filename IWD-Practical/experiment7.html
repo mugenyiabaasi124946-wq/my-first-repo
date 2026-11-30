@@ -1,8 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Experiment 7 - Dashboard</title>
-<style>:root{color-scheme:dark}body{margin:0;background:#09111f;color:#dbe7ff;font:16px Arial}main{max-width:1100px;margin:auto;padding:32px}h1{color:#72a7ff;border-bottom:1px solid #263858;padding-bottom:12px}h2{color:#9bd6ff}pre{background:#050914;color:#e7edf7;border:1px solid #263858;border-radius:10px;padding:18px;overflow:auto}.card{background:#101a2d;border-radius:12px;padding:18px;margin:14px 0;border-left:4px solid #72a7ff}</style></head>
+<style>:root{color-scheme:dark}body{margin:0;background:#09111f;color:#dbe7ff;font:16px Arial}main{max-width:1100px;margin:auto;padding:32px}h1{color:#72a7ff;border-bottom:1px solid #263858;padding-bottom:12px}h2{color:#9bd6ff}pre{background:#050914;color:#e7edf7;border:1px solid #263858;border-radius:10px;padding:18px;overflow:auto}</style></head>
 <body><main><h1>Experiment 7: Model Performance Dashboard</h1>
-<div class="card"><b>Aim:</b> Display live prediction counts, distributions, model metrics and charts.</div>
-<h2>Procedure</h2><ol><li>Add a <code>/api/stats</code> route.</li><li>Group prediction counts and labels with MongoDB aggregation.</li><li>Load stats and recent records in parallel.</li><li>Draw Chart.js line/bar charts and a CSS confusion matrix.</li><li>Make the layout responsive.</li></ol>
 <h2>Backend: seven-day trend pipeline</h2><pre>today = datetime.now(timezone.utc).replace(
     hour=0, minute=0, second=0, microsecond=0
 )
@@ -43,6 +41,4 @@ days = [
     grid-template-columns: minmax(0, 1fr);
   }
 }</pre>
-<h2>Result</h2><div class="card">The dashboard shows stat cards, line/bar charts, precision/recall/F1 and the recent prediction table. A 375 px phone test stacks the layout correctly.</div>
-<h2>Conclusion</h2><p>MongoDB aggregation keeps calculations off the browser. CSS grid tracks must use <code>minmax(0, 1fr)</code> to prevent chart overflow on phones.</p>
 </main></body></html>

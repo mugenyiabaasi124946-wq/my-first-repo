@@ -1,7 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Experiment 11 - Docker</title>
-<style>:root{color-scheme:dark}body{margin:0;background:#09111f;color:#dbe7ff;font:16px Arial}main{max-width:1100px;margin:auto;padding:32px}h1{color:#72a7ff;border-bottom:1px solid #263858;padding-bottom:12px}h2{color:#9bd6ff}pre{background:#050914;color:#e7edf7;border:1px solid #263858;border-radius:10px;padding:18px;overflow:auto}.card{background:#101a2d;border-radius:12px;padding:18px;margin:14px 0;border-left:4px solid #72a7ff}</style></head>
+<style>:root{color-scheme:dark}body{margin:0;background:#09111f;color:#dbe7ff;font:16px Arial}main{max-width:1100px;margin:auto;padding:32px}h1{color:#72a7ff;border-bottom:1px solid #263858;padding-bottom:12px}h2{color:#9bd6ff}pre{background:#050914;color:#e7edf7;border:1px solid #263858;border-radius:10px;padding:18px;overflow:auto}</style></head>
 <body><main><h1>Experiment 11: Containerise the Application with Docker</h1>
-<div class="card"><b>Aim:</b> Package MongoDB, Flask and React as containers started by one Compose command.</div>
 <h2>Backend Dockerfile</h2><pre>FROM python:3.12-slim
 WORKDIR /app
 COPY requirements.txt .
@@ -66,5 +65,4 @@ docker compose down
 # Frontend: http://localhost:8080
 # API:      http://localhost:5000/api/health
 # MongoDB:  mongodb://localhost:27017</pre>
-<h2>Conclusion</h2><p>The Compose network gives MongoDB the hostname <code>mongo</code>. The multi-stage frontend build keeps Node and source files out of the final image.</p>
 </main></body></html>
