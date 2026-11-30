@@ -17,6 +17,13 @@ class DashboardTests(unittest.TestCase):
         response = self.client.get("/api/health")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json["status"], "ok")
+        self.assertEqual(response.json["database"], "in-memory")
+
+    def test_dashboard_assets_are_served(self):
+        response = self.client.get("/static/css/dashboard.css")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"--background", response.data)
+        response.close()
 
     def test_sentiment_api(self):
         response = self.client.post("/api/sentiment", json={"text": "This is excellent"})

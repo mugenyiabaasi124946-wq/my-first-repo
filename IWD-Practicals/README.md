@@ -17,6 +17,14 @@ python app.py
 
 Open `http://127.0.0.1:5001`. Install Docker Desktop and run `docker compose up --build` to start the containerized app on port 5000.
 
+## Deploy on Vercel
+
+1. Import `mugenyiabaasi124946-wq/my-first-repo` in Vercel.
+2. Set the project root directory to `IWD-Practicals`.
+3. Keep the detected Flask framework settings and deploy.
+
+Vercel serves the dashboard assets from `public/static/`. The deployment will receive its own URL from Vercel after the project is imported and deployed.
+
 ## Experiments
 
 - Experiment 5: Flask sentiment API with VADER
@@ -28,4 +36,4 @@ Open `http://127.0.0.1:5001`. Install Docker Desktop and run `docker compose up 
 - Experiment 11: Docker and Docker Compose
 - Experiment 12: Deployment notes for Render, Vercel, and MongoDB Atlas
 
-The current app keeps predictions in process memory and loads sample records on startup; MongoDB persistence and cloud deployment need environment-specific configuration.
+The current app keeps predictions in process memory and loads sample records on startup. Prediction data is not persistent between serverless invocations; MongoDB persistence still needs to be configured and implemented.

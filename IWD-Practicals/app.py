@@ -60,7 +60,7 @@ def health():
     return jsonify({
         "status": "ok",
         "api": "connected",
-        "database": "connected",
+        "database": "in-memory",
     })
 
 
