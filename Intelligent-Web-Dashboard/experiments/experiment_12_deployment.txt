@@ -1,0 +1,15 @@
+Experiment 12 - Render, Vercel and MongoDB Atlas deployment
+
+Render:
+- Build: pip install -r requirements.txt
+- Start: gunicorn app:app
+- Environment: MONGO_URI, DB_NAME, PYTHON_VERSION, FRONTEND_ORIGIN
+
+Vercel:
+- Build the React/static frontend
+- Set VITE_API_URL to the Render API URL
+- Rewrite client routes to index.html
+
+MongoDB Atlas:
+- Store MONGO_URI as a deployment secret
+- Use the same database name in local and deployed environments

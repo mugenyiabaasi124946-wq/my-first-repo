@@ -1,0 +1,12 @@
+Experiment 11 - Docker and Docker Compose
+
+Services:
+- Flask API on port 5000
+- Static Flask frontend on port 5000
+- Local prediction storage (replace with MongoDB in deployment)
+
+Run:
+docker compose up --build
+
+Stop:
+docker compose down

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intelligent Web Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="Intelligent Web Dashboard home">
+      <span class="brand-mark">I</span>
+      <span>IntelliDash</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="nav-item active" data-page="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+      <button class="nav-item" data-page="sentiment"><span class="nav-icon">◉</span>Sentiment</button>
+      <button class="nav-item" data-page="image"><span class="nav-icon">▧</span>Image</button>
+      <button class="nav-item" data-page="history"><span class="nav-icon">↺</span>History</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="profile">
+        <div class="avatar">MA</div>
+        <div><strong>Mugenyi Abaasi</strong><span>92400193006</span></div>
+        <button class="more" aria-label="Profile menu">⋮</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-button" id="menuButton" aria-label="Toggle menu">☰</button>
+      <div class="welcome">
+        <p>Intelligent Web Designing · Experiments 5–12</p>
+        <h1 id="pageTitle">Dashboard</h1>
+      </div>
+      <div class="header-actions">
+        <span class="status"><i class="status-dot green-dot"></i><span>API</span></span>
+        <span class="status"><i class="status-dot green-dot"></i><span>MongoDB</span></span>
+      </div>
+    </header>
+
+    <section class="page active" id="dashboardPage">
+      <section class="kpi-grid">
+        <article class="kpi-card"><div class="kpi-heading"><span class="kpi-icon purple">◎</span><span>Predictions</span></div><div class="kpi-value" id="totalPredictions">12</div><div class="kpi-foot"><span class="positive">Live data</span></div></article>
+        <article class="kpi-card"><div class="kpi-heading"><span class="kpi-icon green">✓</span><span>Accuracy</span></div><div class="kpi-value" id="accuracyValue">97%</div><div class="kpi-foot"><span>30 test sentences</span></div></article>
+        <article class="kpi-card"><div class="kpi-heading"><span class="kpi-icon blue">⌁</span><span>Macro F1</span></div><div class="kpi-value" id="f1Value">0.97</div><div class="kpi-foot"><span>Weighted model quality</span></div></article>
+        <article class="kpi-card"><div class="kpi-heading"><span class="kpi-icon orange">↗</span><span>Avg confidence</span></div><div class="kpi-value" id="confidenceValue">70%</div><div class="kpi-foot"><span>Across predictions</span></div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel chart-panel">
+          <div class="panel-header"><div><p class="eyebrow">LAST 7 DAYS</p><h2>Prediction activity</h2></div></div>
+          <canvas id="trendChart" aria-label="Seven-day prediction trend"></canvas>
+        </article>
+        <article class="panel bar-panel">
+          <div class="panel-header"><div><p class="eyebrow">DISTRIBUTION</p><h2>Label counts</h2></div></div>
+          <canvas id="labelChart" aria-label="Prediction label distribution"></canvas>
+        </article>
+      </section>
+
+      <section class="dashboard-bottom">
+        <article class="panel">
+          <div class="panel-header"><div><p class="eyebrow">MODEL EVALUATION</p><h2>Metrics</h2></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Label</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody id="metricsRows"></tbody></table></div>
+          <h3 class="matrix-title">Confusion matrix</h3>
+          <div class="matrix-wrap"><table class="matrix"><tbody id="confusionMatrix"></tbody></table></div>
+        </article>
+        <article class="panel recent-panel">
+          <div class="panel-header"><div><p class="eyebrow">LIVE DATA</p><h2>Recent predictions</h2></div></div>
+          <div id="recentList" class="recent-list"></div>
+        </article>
+      </section>
+    </section>
+
+    <section class="page" id="sentimentPage">
+      <article class="panel form-panel">
+        <div class="panel-header"><div><p class="eyebrow">EXPERIMENT 5 &amp; 9</p><h2>Sentiment analysis</h2></div></div>
+        <form id="sentimentForm">
+          <textarea id="sentimentText" maxlength="1000" placeholder="Enter text to analyze..." required></textarea>
+          <div class="form-actions"><button type="button" class="secondary-button" id="speakButton">◎ Speak</button><button type="submit" class="primary-button">Analyze sentiment</button></div>
+        </form>
+        <div id="sentimentMessage" class="message hidden"></div>
+        <div id="sentimentResult" class="result-card hidden"></div>
+      </article>
+    </section>
+
+    <section class="page" id="imagePage">
+      <article class="panel form-panel">
+        <div class="panel-header"><div><p class="eyebrow">EXPERIMENT 8</p><h2>Image classification</h2></div></div>
+        <label class="drop-zone" id="dropZone" for="imageInput">
+          <input type="file" id="imageInput" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+          <span class="upload-icon">⇧</span>
+          <strong>Drop an image here</strong>
+          <span>or click to browse · JPEG, PNG or WEBP · 5 MB max</span>
+        </label>
+        <button class="primary-button full-button" id="classifyButton" disabled>Classify image</button>
+        <div id="imageMessage" class="message hidden"></div>
+        <div id="imageResult" class="result-card hidden"></div>
+      </article>
+    </section>
+
+    <section class="page" id="historyPage">
+      <article class="panel history-panel">
+        <div class="panel-header history-header"><div><p class="eyebrow">EXPERIMENT 10</p><h2>Prediction history</h2></div><div class="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="text">Text</button><button class="filter" data-filter="image">Image</button></div></div>
+        <div id="historyList" class="history-list"></div>
+      </article>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
