@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Experiment 12 - Cloud Deployment</title>
+<style>:root{color-scheme:dark}body{margin:0;background:#09111f;color:#dbe7ff;font:16px Arial}main{max-width:1100px;margin:auto;padding:32px}h1{color:#72a7ff;border-bottom:1px solid #263858;padding-bottom:12px}h2{color:#9bd6ff}pre{background:#050914;color:#e7edf7;border:1px solid #263858;border-radius:10px;padding:18px;overflow:auto}.card{background:#101a2d;border-radius:12px;padding:18px;margin:14px 0;border-left:4px solid #72a7ff}a{color:#72a7ff}</style></head>
+<body><main><h1>Experiment 12: Deploy the Full-Stack Application to the Cloud</h1>
+<div class="card"><b>Aim:</b> Host MongoDB on Atlas, Flask on Render and React on Vercel.</div>
+<h2>Deployment procedure</h2><ol><li>Push the code to GitHub.</li><li>Configure Atlas network access and database credentials.</li><li>Deploy Flask on Render with Gunicorn.</li><li>Set <code>MONGO_URI</code>, <code>DB_NAME</code>, <code>PYTHON_VERSION</code> and <code>FRONTEND_ORIGIN</code>.</li><li>Deploy React on Vercel and set <code>VITE_API_URL</code>.</li><li>Verify that live reads and writes use the same Atlas data.</li></ol>
+<h2>render.yaml</h2><pre>services:
+  - type: web
+    name: intelligent-dashboard-api
+    runtime: python
+    rootDir: experiments-5-12/backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT app:app
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DB_NAME
+        value: ai_fullstack
+      - key: FRONTEND_ORIGIN
+        sync: false</pre>
+<h2>frontend/vercel.json</h2><pre>{
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}</pre>
+<h2>Live deployments</h2><div class="card">
+<p>Frontend: <a href="https://iwd-dashboard-lubega.vercel.app" target="_blank">https://iwd-dashboard-lubega.vercel.app</a></p>
+<p>API health: <a href="https://iwd-dashboard-api.onrender.com/api/health" target="_blank">https://iwd-dashboard-api.onrender.com/api/health</a></p>
+</div>
+<h2>Result</h2><div class="card">The frontend, API and Atlas database are online. Vercel rewrites React Router paths to <code>index.html</code>.</div>
+<h2>Conclusion</h2><p>Deployment moves configuration outside source code. The static frontend and API can be hosted separately while one Atlas database keeps local and live data shared.</p>
+</main></body></html>

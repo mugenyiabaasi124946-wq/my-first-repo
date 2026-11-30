@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Experiment 6 - React to Flask</title>
+<style>:root{color-scheme:dark}body{margin:0;background:#09111f;color:#dbe7ff;font:16px Arial}main{max-width:1100px;margin:auto;padding:32px}h1{color:#72a7ff;border-bottom:1px solid #263858;padding-bottom:12px}h2{color:#9bd6ff}pre{background:#050914;color:#e7edf7;border:1px solid #263858;border-radius:10px;padding:18px;overflow:auto}.card{background:#101a2d;border-radius:12px;padding:18px;margin:14px 0;border-left:4px solid #72a7ff}</style></head>
+<body><main><h1>Experiment 6: Connect a React Frontend to the Flask API</h1>
+<div class="card"><b>Aim:</b> Build a React page that sends text through Axios and handles loading, success and error states.</div>
+<h2>Procedure</h2><ol><li>Create a Vite React app and routes.</li><li>Create one shared Axios instance.</li><li>Build a textarea and submit handler.</li><li>Configure the Vite development proxy and Flask CORS.</li></ol>
+<h2>frontend/src/services/api.js</h2><pre>import axios from 'axios';
+
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL || '/api',
+  timeout: 10000,
+});
+
+export function errorMessage(err) {
+  if (err.response?.data?.error) return err.response.data.error;
+  if (err.code === 'ECONNABORTED') return 'The server took too long to answer.';
+  if (!err.response) return 'Cannot reach the Flask API. Is it running on port 5000?';
+  return `Request failed (${err.response.status}).`;
+}
+export default api;</pre>
+<h2>frontend/vite.config.js</h2><pre>import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    port: 5173,
+    proxy: { '/api': 'http://127.0.0.1:5000' },
+  },
+});</pre>
+<h2>Sentiment submit handler</h2><pre>async function handleSubmit(e) {
+  e.preventDefault();
+  if (!text.trim()) {
+    setError('Type or say something first.');
+    return;
+  }
+  setLoading(true);
+  setError('');
+  setResult(null);
+  try {
+    const res = await api.post('/sentiment', { text, source });
+    setResult(res.data);
+  } catch (err) {
+    setError(errorMessage(err));
+  } finally {
+    setLoading(false);
+  }
+}</pre>
+<h2>Result</h2><div class="card">Positive, negative and neutral predictions display in the React UI. The submit button is disabled while loading and network/validation errors appear in a readable message.</div>
+<h2>Conclusion</h2><p>One Axios instance and one error helper simplify the frontend. The Vite proxy is useful during local development; CORS protects the deployed API.</p>
+</main></body></html>
