@@ -1,10 +1,10 @@
-# Intelligent Web Dashboard
+# IWD Practicals
 
 **Administrator:** Mugenyi Abaasi
 
 **Enrollment number:** 92400193006
 
-A Flask dashboard for the Intelligent Web Designing experiments 5–12. It includes a dashboard, text sentiment analysis, image classification, speech input, and prediction history.
+A Flask dashboard for Intelligent Web Designing experiments 5–12. It includes a dashboard, text sentiment analysis, image classification, speech input, and prediction history.
 
 ## Run locally
 

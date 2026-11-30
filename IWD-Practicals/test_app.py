@@ -10,7 +10,7 @@ class DashboardTests(unittest.TestCase):
     def test_dashboard_renders(self):
         response = self.client.get("/")
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b"Intelligent Web Dashboard", response.data)
+        self.assertIn(b"IWD Practicals", response.data)
         self.assertIn(b"Mugenyi Abaasi", response.data)
 
     def test_health_api(self):
